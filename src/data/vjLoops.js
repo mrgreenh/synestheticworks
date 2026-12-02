@@ -361,6 +361,23 @@ export const vjLoops = [
     preview: "/nfts/previews/energytrees.mp4",
     ogimage: "/images/nft_thumbs/energytrees.jpg",
     light: true,
+    templates: [
+      {
+        name: "Techno",
+        video: "/nfts/templates/energytrees/01_techno.mp4",
+        thumb: "/nfts/templates/energytrees/01_techno.jpg",
+      },
+      {
+        name: "Psytrance",
+        video: "/nfts/templates/energytrees/02_psytrance.mp4",
+        thumb: "/nfts/templates/energytrees/02_psytrance.jpg",
+      },
+      {
+        name: "Breaks",
+        video: "/nfts/templates/energytrees/03_breaks.mp4",
+        thumb: "/nfts/templates/energytrees/03_breaks.jpg",
+      },
+    ],
     layers: [
       {
         name: "Daylight",
