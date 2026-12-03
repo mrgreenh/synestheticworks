@@ -21,8 +21,9 @@
 // `gumroad` is an optional purchase URL. The loop's "Get" links — a button on
 // the gallery card and on the loop's page, plus a click on any template tile —
 // point at it when present (and `forSale` isn't false); otherwise, if the loop
-// has `templates`, they point at vizloom.com/templates; otherwise no Get link
-// is shown. See `getLink()`.
+// has `templates`, they point at the loop's own card on vizloom.com/templates
+// (vizloom.com/templates#<slug>); otherwise no Get link is shown. See
+// `getLink()`.
 //
 // Two optional visibility flags (both default to ON when omitted):
 //   - `published: false` hides the loop everywhere on the site — the gallery,
@@ -2016,12 +2017,19 @@ export const isForSale = loop => !!loop.gumroad && loop.forSale !== false
 // Where a loop's templates can be had when it has no (live) Gumroad product.
 export const VIZLOOM_TEMPLATES_URL = "https://vizloom.com/templates"
 
+// Permalink of the loop's own card in the Vizloom templates gallery. The cards
+// there are anchored by slug, and vizloom.com uses the same slugs as this file.
+export const vizloomTemplateUrl = loop =>
+  `${VIZLOOM_TEMPLATES_URL}#${loop.slug}`
+
 // Where the loop's Get links (gallery card, loop page, template tiles) point:
-// its Gumroad product when for sale, else the Vizloom templates gallery when
-// the loop ships templates, else nowhere (null → no Get link is rendered).
+// its Gumroad product when for sale, else its card in the Vizloom templates
+// gallery when the loop ships templates, else nowhere (null → no Get link is
+// rendered).
 export const getLink = loop => {
   if (isForSale(loop)) return { href: loop.gumroad, store: "Gumroad" }
-  if (hasTemplates(loop)) return { href: VIZLOOM_TEMPLATES_URL, store: "Vizloom" }
+  if (hasTemplates(loop))
+    return { href: vizloomTemplateUrl(loop), store: "Vizloom" }
   return null
 }
 

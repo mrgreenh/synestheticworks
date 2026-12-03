@@ -49,7 +49,7 @@ Ask for any of these that are missing before starting:
   `https://synwrks.gumroad.com/l/portalpeaks`. When provided it becomes a "Get"
   button on both the gallery card and the loop page, and the template tiles link
   to it. Without one, a loop that has `templates` still gets the Get button,
-  pointing at `https://vizloom.com/templates` (templates offered there as free
+  pointing at its card on `https://vizloom.com/templates#<slug>` (templates offered there as free
   downloads have no Gumroad product); a loop with neither shows no button.
   It isn't an asset to encode — it's just a config value (see Step 2). You can
   pass it to the script as `--gumroad <url>` to have it included in the printed
@@ -207,7 +207,9 @@ Notes:
   place, `getLink(loop)`:
   1. the `gumroad` url, when set and `forSale` isn't false (page button reads
      "Get on Gumroad");
-  2. otherwise `https://vizloom.com/templates` (`VIZLOOM_TEMPLATES_URL`), when
+  2. otherwise the loop's card in the Vizloom templates gallery,
+     `https://vizloom.com/templates#<slug>` (`vizloomTemplateUrl(loop)` — the
+     cards there are anchored by the same slugs this site uses), when
      the loop has `templates` ("Get on Vizloom");
   3. otherwise nothing — no button is rendered.
 
@@ -253,7 +255,7 @@ npm run dev   # then open /art/<slug> and /vj-loops
 Check: top loop plays, the stats bar shows the right layer count and date, the
 layers grid renders and each tile animates on hover, and — if a `gumroad` link
 was set or `templates` were added — the Get button shows on both the card and
-the page and opens the right URL (Gumroad, else vizloom.com/templates).
+the page and opens the right URL (Gumroad, else vizloom.com/templates#<slug>).
 If `templates` were added, confirm the Vizloom Templates section sits above the
 Layers section, each tile shows the Vizloom logo at rest, the logo fades out
 when the preview starts playing, and clicking a tile opens the Get link.
